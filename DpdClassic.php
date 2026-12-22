@@ -270,4 +270,12 @@ class DpdClassic extends AbstractDeliveryModuleWithState
 
         return $areaArray;
     }
+
+    /**
+     * Also read by the core when it taxes a postage without naming a rule: order edition, quotes.
+     */
+    public function getPostageTaxRuleId(): ?int
+    {
+        return (int) self::getConfigValue(self::DPD_CLASSIC_TAX_RULE_ID) ?: parent::getPostageTaxRuleId();
+    }
 }
